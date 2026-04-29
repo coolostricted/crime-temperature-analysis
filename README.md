@@ -1,39 +1,55 @@
-Files Included:
-    CSC380_Final_Project.ipynb – The main Jupyter notebook with all code, analysis, and results
-    Tucson_Police_Arrests.csv – Arrest data from Tucson (2020–2025)
-    TucsonTempData20202025.csv – NOAA temperature data
-    CSC 380 Final Report - Final Report for Project
-    README.md – This instruction file
+# Crime & Temperature Analysis — Tucson, AZ (2020–2025)
 
+Exploratory analysis and ML modeling of Tucson Police arrest data against daily temperature records. Predicts high-crime days using Logistic Regression and SVM trained on temperature and season features.
 
-How to Run the Project
-    This project is designed to be run in Google Colab.
+---
 
-    Step 1: Upload Files to Google Drive
-        1. Create a folder in your Google Drive called: CSC380FinalProject
-        2. Place all three files (.ipynb and both .csvs) into that folder.
+## Run in Google Colab (easiest)
 
-    Step 2: Open in Google Colab
-        1. Visit https://colab.research.google.com
-        2. Click File > Open notebook > Google Drive tab
-        3. Locate and open: /MyDrive/CSC380FinalProject/Copy_of_CSC_380_Final_Project.ipynb
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/coolostricted/crime-temperature-analysis/blob/master/CSC380_Final_Project.ipynb)
 
-    Step 3: Run All Code
-        1. Run the first two cells to:
-            - Mount Google Drive
-            - Read the CSVs from:
-                /content/drive/MyDrive/CSC380FinalProject/TucsonTempData20202025.csv
-                /content/drive/MyDrive/CSC380FinalProject/Tucson_Police_Arrests.csv
+1. Click the badge above.
+2. In Colab, open the **Files** panel (folder icon on the left sidebar) and upload both CSVs from this repo:
+   - `Tucson_Police_Arrests.csv`
+   - `TucsonTempData20202025.csv`
+3. In **cell 1**, delete the Drive mount block and replace it with nothing:
+   ```python
+   # Delete this entire block:
+   from google.colab import drive
+   drive.mount('/content/drive')
+   ```
+4. In **cell 2**, update the two file paths:
+   ```python
+   # Change from:
+   temp_df = pd.read_csv('/content/drive/MyDrive/CSC380FinalProject/TucsonTempData20202025.csv')
+   db = pd.read_csv('/content/drive/MyDrive/CSC380FinalProject/Tucson_Police_Arrests.csv', low_memory=False)
 
-        2. Continue running the rest of the notebook to view outputs.
+   # To:
+   temp_df = pd.read_csv('TucsonTempData20202025.csv')
+   db = pd.read_csv('Tucson_Police_Arrests.csv', low_memory=False)
+   ```
+5. Click **Runtime > Run all**.
 
+---
 
-NOTES:
-    - Do not change any file names or folder structure
+## Run Locally
 
-    - All files must be in /MyDrive/CSC380FinalProject/ for the notebook to run correctly
+```bash
+git clone https://github.com/coolostricted/crime-temperature-analysis.git
+cd crime-temperature-analysis
+pip install pandas numpy matplotlib scikit-learn jupyter
+jupyter notebook CSC380_Final_Project.ipynb
+```
 
-    - Make sure you are signed into your Google account with access to that Drive
+Make the same path changes from steps 3–4 above, then run all cells.
 
+---
 
+## Files
 
+| File | Description |
+|------|-------------|
+| `CSC380_Final_Project.ipynb` | Main notebook — all analysis and models |
+| `Tucson_Police_Arrests.csv` | Tucson PD arrest records, 2020–2025 |
+| `TucsonTempData20202025.csv` | NOAA daily temperature data for Tucson |
+| `CSC 380 Final Project.pdf` | Final written report |
